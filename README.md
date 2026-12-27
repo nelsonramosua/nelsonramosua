@@ -29,15 +29,35 @@ I'm curious, problem-driven, and looking to grow inside teams where I can both c
 
 ---
 
+## Research — Instituto de Telecomunicações (IT), Aveiro
+
+Researcher at IT, Embedded Systems group, since July 2026. I work on **roadside 3D LiDAR perception**
+for Open Road Tolling, in a project with A-to-Be (BRISA Group), and manage the group's infrastructure.
+
+**What I do:**
+- **Detection:** training and evaluating 3D object detectors (SECOND, PV-RCNN, Voxel R-CNN, CenterPoint) on infrastructure-mounted LiDAR, with transfer learning from public roadside datasets and cross-dataset ground-truth sampling for rare classes (motorcycles, heavy vehicles).
+- **Tracking:** multi-object 3D tracking (Kalman filter, AB3DMOT-style) tuned for motorway traffic, with trigger-line events and predictive publication to meet a 25 ms latency target.
+- **Real-time systems:** a two-sensor pipeline on one GPU (Ouster OS1, passive UDP) that publishes tracks and events over MQTT, packaged for Docker and K3s.
+- **Infrastructure:** I manage the group's **Proxmox** cluster — provisioning VMs/LXC containers and keeping services up — and automate it with Ansible/Terraform.
+- **Data and evaluation:** semi-automatic annotation from the tolling system's records, leak-free splits, and validation against the gantry log on thousands of vehicles.
+- **Experiments in LiDAR data compression** for fixed sensors.
+
+**Tools:** `Python` `PyTorch` `OpenPCDet` `Open3D` `NumPy/SciPy` `Ouster SDK` `MQTT` `Proxmox` `Docker` `K3s/Kubernetes` `Ansible` `Terraform` `GitLab CI` `Xtreme1`
+
+**Open data:** a roadside LiDAR dataset of free-flowing motorway traffic at a tolling gantry (Zenodo, with a Data in Brief article) is in preparation.
+
+---
+
 ## Tech Stack & Expertise
 
 | Domain | Tools & Technologies |
 | :--- | :--- |
-| **Languages** | `C` - `Go`, `Python` - `Bash` - `C++` |
+| **Languages** | `C` - `Go` - `Rust`, `Python` - `Bash` - `C++` |
 | **Systems** | `Linux` - `cgroups v2` - `namespaces` - `systemd` - `sockets` |
-| **Infrastructure** | `Terraform` - `Ansible` - `AWS (EC2, VPC, Route53, NAT)` - `OCI` |
+| **Infrastructure** | `Terraform` - `Ansible` - `Proxmox` - `AWS (EC2, VPC, Route53, NAT)` - `OCI` |
 | **Observability** | `Prometheus` - `Grafana` - `Alertmanager` |
 | **DevOps** | `GitHub Actions` - `Kubernetes` - `Docker` - `CI/CD Pipelines` |
+| **ML / Research** | `PyTorch` - `OpenPCDet` - `Open3D` - `NumPy/SciPy` - `MQTT` |
 | **Build & Tooling** | `Make` - `CMake` - `GCC/Clang` - `Valgrind` - `GDB` |
 | **Quality & Sec** | `cppcheck` - `gosec` - `Trivy` - `CodeQL` - `race detector` |
 
@@ -46,9 +66,9 @@ I'm curious, problem-driven, and looking to grow inside teams where I can both c
 ## Featured Projects
 
 ### [Forge](https://github.com/nelsonramosua/Forge) - Self-Hosted PaaS
- 
+
 A deployment platform built from scratch. Push to GitHub -> app live at its own HTTPS subdomain. No Docker, no Kubernetes, no third-party platform.
- 
+
 **Infrastructure & operations:**
 - Terraform stacks for AWS and OCI: VPC/VCN, public/private subnets, NAT gateway, EC2, Route53, scoped security groups. Workers in private subnets with no public IP.
 - Ansible bootstraps both hosts: compiles from source, renders ansible-vault-encrypted env files, manages systemd units for all services.
@@ -59,50 +79,56 @@ A deployment platform built from scratch. Push to GitHub -> app live at its own 
 **System design:**
 - Control plane in Go: HMAC-SHA256 webhook validation, task scheduler, SQLite WAL state, AES-256-GCM secrets vault, SSE log streaming.
 - Worker agent in C11: poll-driven task execution, hand-rolled HTTP client, custom recursive-descent JSON parser, Linux user/PID/mount namespaces, no container runtime.
+- **Launcher in Rust**: privileged broker that puts each app under its own UID, cgroup and Linux namespaces — the sandbox boundary between apps.
 - CI: Go vet/lint/race detector, strict C compilation, gosec, Trivy, CodeQL, Terraform validate, Ansible lint, E2E tests.
 Live at [nforge.space](https://nforge.space) - Admin console at [admin.nforge.space](https://admin.nforge.space).
- 
+
 ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white)
 ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white)
 ![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=flat-square&logo=terraform&logoColor=white)
 ![Ansible](https://img.shields.io/badge/Ansible-EE0000?style=flat-square&logo=ansible&logoColor=white)
 ![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonaws&logoColor=white)
 ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
 
-### [miniAI](https://github.com/nelsonramosua/miniAI) — Neural Network from Scratch in C
+### [miniAI](https://github.com/nelsonramosua/miniAI) — OCR Engine from Scratch in C
 
-A complete feed-forward neural network built in pure C, zero ML library dependencies.
+Reads text in screenshots and photos (English and Portuguese), with neural networks built in pure C — zero ML library dependencies.
 
-- Backpropagation, ReLU/Softmax activations, L2 regularisation, gradient clipping.
+- Feed-forward network and CNN, backpropagation, ReLU/Softmax, L2 regularisation, gradient clipping.
+- CTC decoding and a language model for full-text recognition, not just isolated characters.
 - Custom **arena allocator** for high-performance memory management.
 - PNG image pipeline with automatic character segmentation.
 - **98%+ accuracy** on digit/alphanumeric recognition (62 classes).
-- Full hyperparameter grid search with automatic config persistence.
+- **Try it in the browser** — compiled to WebAssembly, images never leave your machine.
 - CI/CD on Linux + macOS, Docker Hub releases, GitHub Pages docs.
 
 ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white)
+![WebAssembly](https://img.shields.io/badge/WebAssembly-654FF0?style=flat-square&logo=webassembly&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/CI%2FCD-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 
 ---
 
-### [TSP Solver](https://github.com/nelsonramosua/TSP) — Algorithms for the Travelling Salesman Problem
+### [TSP Solver](https://github.com/nelsonramosua/TSP) — Combinatorial Optimization in C
 
-Side-by-side comparison of exact, heuristic, and meta-heuristic TSP algorithms in pure C.
+Exact, heuristic and metaheuristic solvers for the Traveling Salesman Problem, ATSP and vehicle routing (CVRP/VRPTW), compared side by side.
 
 | Category | Algorithms |
 |:---|:---|
-| Exact | Exhaustive Search (±pruning), Held-Karp |
-| Heuristic | Nearest Neighbour, Greedy, Nearest Insertion, Christofides |
-| Meta-heuristic | 2-Opt, Simulated Annealing, Ant Colony, Genetic Algorithm |
+| Exact | Exhaustive Search (±pruning), Held-Karp, Branch & Bound, Branch & Cut (hand-written dual simplex) |
+| Heuristic | Nearest Neighbour, Greedy, Nearest/Farthest Insertion, Clarke-Wright, Christofides |
+| Meta-heuristic | 2-Opt/3-Opt/Or-opt, Lin-Kernighan, Simulated Annealing, Tabu Search, GRASP, Iterated Local Search, Ant Colony, Genetic Algorithm |
+| Routing | ATSP (asymmetric distances), CVRP/VRPTW (capacity + time windows, ruin & recreate) |
 | Lower Bounds | MST, Held-Karp Lagrangian Relaxation |
 
-CI/CD on Linux + macOS, Docker Hub releases, GitHub Pages docs.
+CI/CD on Linux + macOS, Docker Hub releases, GitHub Pages docs. **Browser demo compiled to WebAssembly**, with maps of Portugal, Iberia, France, Italy and Europe.
 
 Benchmarked on TSPLIB instances (Eil51, Oliver30, Swiss42). \
 **< 3% error** vs optimal on real European city graphs with the best meta-heuristics.
 
 ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white)
+![WebAssembly](https://img.shields.io/badge/WebAssembly-654FF0?style=flat-square&logo=webassembly&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/CI%2FCD-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 
