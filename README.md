@@ -39,13 +39,11 @@ for Open Road Tolling, in a project with A-to-Be (BRISA Group), and manage the g
 - **Detection:** training and evaluating 3D object detectors (SECOND, PV-RCNN, Voxel R-CNN, CenterPoint) on infrastructure-mounted LiDAR, with transfer learning from public roadside datasets and cross-dataset ground-truth sampling for rare classes (motorcycles, heavy vehicles).
 - **Tracking:** multi-object 3D tracking (Kalman filter, AB3DMOT-style) tuned for motorway traffic, with trigger-line events and predictive publication to meet a 25 ms latency target.
 - **Real-time systems:** a two-sensor pipeline on one GPU (Ouster OS1, passive UDP) that publishes tracks and events over MQTT, packaged for Docker and K3s.
-- **Infrastructure:** I manage the group's **Proxmox** cluster — provisioning VMs/LXC containers and keeping services up — and automate it with Ansible/Terraform.
+- **Infrastructure:** I manage the group's **Proxmox** cluster -- provisioning VMs/LXC containers and keeping services up -- and automate it with Ansible/Terraform.
 - **Data and evaluation:** semi-automatic annotation from the tolling system's records, leak-free splits, and validation against the gantry log on thousands of vehicles.
 - **Experiments in LiDAR data compression** for fixed sensors.
 
 **Tools:** `Python` `PyTorch` `OpenPCDet` `Open3D` `NumPy/SciPy` `Ouster SDK` `MQTT` `Proxmox` `Docker` `K3s/Kubernetes` `Ansible` `Terraform` `GitLab CI` `Xtreme1`
-
-**Open data:** a roadside LiDAR dataset of free-flowing motorway traffic at a tolling gantry (Zenodo, with a Data in Brief article) is in preparation.
 
 ---
 
@@ -80,7 +78,7 @@ A deployment platform built from scratch. Push to GitHub -> app live at its own 
 **System design:**
 - Control plane in Go: HMAC-SHA256 webhook validation, task scheduler, SQLite WAL state, AES-256-GCM secrets vault, SSE log streaming.
 - Worker agent in C11: poll-driven task execution, hand-rolled HTTP client, custom recursive-descent JSON parser, Linux user/PID/mount namespaces, no container runtime.
-- **Launcher in Rust**: privileged broker that puts each app under its own UID, cgroup and Linux namespaces — the sandbox boundary between apps.
+- Launcher in Rust: privileged broker that puts each app under its own UID, cgroup and Linux namespaces -- the sandbox boundary between apps.
 - CI: Go vet/lint/race detector, strict C compilation, gosec, Trivy, CodeQL, Terraform validate, Ansible lint, E2E tests.
 Live at [nforge.space](https://nforge.space) - Admin console at [admin.nforge.space](https://admin.nforge.space).
 
